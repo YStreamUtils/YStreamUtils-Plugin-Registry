@@ -1,6 +1,6 @@
 {
   "name": "OBSPlugin",
-  "version": "v1.0.15",
+  "version": "v1.2.1",
   "permissions": [
     "network"
   ],
