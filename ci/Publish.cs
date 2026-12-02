@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Json.Schema;
 using Json.Schema.Generation;
 using YStreamUtils.SDK.Plugin;
@@ -8,14 +8,14 @@ namespace ci;
 
 public static class Publish
 {
-    public static void Execute()
+    public static async Task ExecuteAsync()
     {
         Console.WriteLine("=== Compiling Plugin Registry ===");
 
         var projectRoot = Directory.GetCurrentDirectory();
         var pluginsPath = Path.Combine(projectRoot, "plugins");
         var outputDir = Path.Combine(projectRoot, "public");
-        
+
         var outputPath = Path.Combine(outputDir, "registry.json");
         var schemaOutputPath = Path.Combine(outputDir, "schema.json");
 
@@ -37,30 +37,32 @@ public static class Publish
             Environment.Exit(1);
         }
 
-        var manifestFiles = Directory.GetFiles(pluginsPath, "manifest.json", SearchOption.AllDirectories);
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, WriteIndented = true };
+        List<DiscoveredPlugin> discovered = [];
 
         try
         {
-            foreach (var path in manifestFiles)
+            discovered = await PluginDiscovery.DiscoverAllAsync(projectRoot);
+            foreach (var plugin in discovered)
             {
-                var jsonText = File.ReadAllText(path);
-                var manifest = JsonSerializer.Deserialize<PluginManifest>(jsonText, options);
+                if (string.IsNullOrWhiteSpace(plugin.Manifest.Name))
+                    throw new Exception("Manifest structure data error: missing name.");
 
-                if (manifest == null)
-                    throw new Exception($"Failed to decode JSON structure at: {path}");
-
-                if (string.IsNullOrWhiteSpace(manifest.Name))
-                    throw new Exception($"Manifest structure data error: missing name at {path}");
-
-                registry.Plugins.Add(manifest);
-                Console.WriteLine($"[Bundler] Staged object entry for plugin: {manifest.Name}");
+                registry.Plugins.Add(plugin.Manifest);
+                Console.WriteLine($"[Bundler] Staged object entry for plugin: {plugin.Manifest.Name} ({plugin.Manifest.Version})");
             }
         }
         catch (Exception ex)
         {
             Console.WriteLine($"COMPILATION ARTIFACT FAILURE: {ex.Message}");
             Environment.Exit(1);
+        }
+        finally
+        {
+            foreach (var plugin in discovered)
+            {
+                plugin.Dispose();
+            }
         }
 
         if (!Directory.Exists(outputDir))
@@ -71,7 +73,7 @@ public static class Publish
         try
         {
             var registryJson = JsonSerializer.Serialize(registry, options);
-            File.WriteAllText(outputPath, registryJson);
+            await File.WriteAllTextAsync(outputPath, registryJson);
         }
         catch (Exception ex)
         {
@@ -83,9 +85,9 @@ public static class Publish
         {
             var schemaBuilder = new JsonSchemaBuilder();
             var schema = schemaBuilder.FromType<PluginManifest>().Build();
-            
+
             var schemaJson = JsonSerializer.Serialize(schema, options);
-            File.WriteAllText(schemaOutputPath, schemaJson);
+            await File.WriteAllTextAsync(schemaOutputPath, schemaJson);
         }
         catch (Exception ex)
         {
@@ -94,6 +96,5 @@ public static class Publish
         }
 
         Console.WriteLine($"Build Complete! Successfully exported to {outputDir}");
-        Environment.Exit(0);
     }
 }

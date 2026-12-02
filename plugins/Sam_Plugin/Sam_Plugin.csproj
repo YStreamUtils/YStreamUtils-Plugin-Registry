@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Version>1.0.1</Version>
+        <RootNamespace>Sam_Plugin</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="MegaChuck64.SamSharp" Version="0.0.1" />
+    </ItemGroup>
+
+</Project>

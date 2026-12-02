@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AI_Plugin/AI_Plugin.csproj" />
+  <Project Path="OBS_Plugin/OBS_Plugin.csproj" />
+  <Project Path="Sam_Plugin/Sam_Plugin.csproj" />
+</Solution>

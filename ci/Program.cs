@@ -1,11 +1,11 @@
-﻿using ci;
+using ci;
 using Octokit;
 
 Console.WriteLine("=== Scanning Registry Pipeline ===");
 
 if (args.Length == 0)
 {
-    Console.WriteLine("Error: Missing execution flag. Use --verify, --sync, or --publish.");
+    Console.WriteLine("Error: Missing execution flag. Use --verify, --publish, or --release.");
     Environment.Exit(1);
 }
 
@@ -20,26 +20,26 @@ if (!string.IsNullOrWhiteSpace(githubToken))
     {
         Credentials = new Credentials(githubToken)
     };
-    Console.WriteLine("[Linter] Initializing authenticated GitHub API client context.");
+    Console.WriteLine("[CI] Initializing authenticated GitHub API client context.");
 }
 else
 {
     client = new GitHubClient(new ProductHeaderValue("YStreamUtils-Registry-CI"));
-    Console.WriteLine("[Linter] Initializing unauthenticated GitHub API client context.");
+    Console.WriteLine("[CI] Initializing unauthenticated GitHub API client context.");
 }
 
 switch (command)
 {
     case "--verify":
-        await Verify.ExecuteAsync(client);
-        break;
-
-    case "--sync":
-        await Sync.ExecuteAsync(client);
+        await Verify.ExecuteAsync();
         break;
 
     case "--publish":
-        Publish.Execute();
+        await Publish.ExecuteAsync();
+        break;
+
+    case "--release":
+        await ci.Release.ExecuteAsync(client);
         break;
 
     default:

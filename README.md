@@ -1,8 +1,8 @@
 # YStreamUtils Plugin Repository
 
-[![Scheduled Plugin Sync](https://github.com/YStreamUtils/YStreamUtils-Plugin-Registry/actions/workflows/plugin-sync.yml/badge.svg)](https://github.com/YStreamUtils/YStreamUtils-Plugin-Registry/actions/workflows/plugin-sync.yml)
-
 [![Plugin Registry Validation](https://github.com/YStreamUtils/YStreamUtils-Plugin-Registry/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/YStreamUtils/YStreamUtils-Plugin-Registry/actions/workflows/plugin-check.yml)
+
+[![Release Plugins](https://github.com/YStreamUtils/YStreamUtils-Plugin-Registry/actions/workflows/plugin-release.yml/badge.svg)](https://github.com/YStreamUtils/YStreamUtils-Plugin-Registry/actions/workflows/plugin-release.yml)
 
 [![Compile Registry Distribution](https://github.com/YStreamUtils/YStreamUtils-Plugin-Registry/actions/workflows/publish-registry.yml/badge.svg)](https://github.com/YStreamUtils/YStreamUtils-Plugin-Registry/actions/workflows/publish-registry.yml)
 

@@ -1,3 +1,4 @@
-﻿/ci/obj/
-/ci/bin/
-/.idea/
+**/bin/
+**/obj/
+/public/
+.idea/
