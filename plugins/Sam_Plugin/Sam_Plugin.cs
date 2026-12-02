@@ -8,19 +8,19 @@ using YStreamUtils.SDK.Plugin;
 
 [assembly: PluginManifest(
     "Sam_Plugin", 
-    "v1.0.1", 
+    "v1.0.2",  
     "SAM Integration, because it's funny",
     "YStreamUtils",
     "YStreamUtils-Plugin-Registry",
     ["network"],
     ["ysnt-yes"],
-    typeof(Sam_Plugin_Settings),
+    typeof(SamPluginSettings),
     ReadmeUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/Sam_Plugin/README.md",
     ChangelogUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/Sam_Plugin/CHANGELOG.md")]
 
 namespace Sam_Plugin;
 
-public class Sam_Plugin_Settings
+public class SamPluginSettings
 {
     private const string ByteOrRangePattern = @"^\d{1,3}(-\d{1,3})?$";
     private const string ByteOrRangeError = "Enter a value from 0-255 or a min-max range (e.g., 64-75).";
@@ -54,7 +54,7 @@ public class Sam_Plugin_Settings
     [DefaultValue(false)]
     public bool SingMode { get; set; } = false;
 }
-public partial class Sam_Plugin : PluginBase<Sam_Plugin_Settings>
+public partial class SamPlugin : PluginBase<SamPluginSettings>
 {
     public static class OptionSamples
     {
@@ -76,7 +76,7 @@ public partial class Sam_Plugin : PluginBase<Sam_Plugin_Settings>
     
     private Options _defaultOptions = new();
     
-    protected override Task OnSettingsUpdatedAsync(Sam_Plugin_Settings settings)
+    protected override Task OnSettingsUpdatedAsync(SamPluginSettings settings)
     {
         _defaultOptions = new Options(
             pitch: ParseByte(settings.Pitch, 64),

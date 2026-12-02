@@ -7,40 +7,41 @@ using OBSWebsocketDotNet;
 
 [assembly: PluginManifest(
     "OBS_Plugin",
-    "v1.0.16",
+    "v1.0.17",
     "The official YStreamUtils OBS Integrations",
     "YStreamUtils",
     "YStreamUtils-Plugin-Registry",
     ["network"],
     ["ysnt-yes"],
-    typeof(OBS_Plugin.OBS_Plugin_Settings),
+    typeof(OBS_Plugin.ObsPluginSettings),
     ReadmeUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/OBS_Plugin/README.md",
     ChangelogUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/OBS_Plugin/CHANGELOG.md")]
 
 namespace OBS_Plugin;
 
-public record struct OBS_Plugin_Settings(
-    [property: Display(Name = "OBS WebSocket URL")]
-    [property: Description("WebSocket URL of the OBS Studio instance (e.g., ws://localhost:4455).")]
-    [property: DefaultValue("ws://localhost:4455")]
-    string? ObsUrl = "ws://localhost:4455",
+public class ObsPluginSettings
+{
+    [Display(Name = "OBS WebSocket URL")]
+    [Description("WebSocket URL of the OBS Studio instance (e.g., ws://localhost:4455).")]
+    [DefaultValue("ws://localhost:4455")]
+    public string? ObsUrl { get; set; } = "ws://localhost:4455";
 
-    [property: Display(Name = "Password")]
-    [property: Description("Optional OBS WebSocket authentication password.")]
-    [property: DataType(DataType.Password)]
-    string? Password = null
-);
+    [Display(Name = "Password")]
+    [Description("Optional OBS WebSocket authentication password.")]
+    [DataType(DataType.Password)]
+    public string? Password { get; set; }
+}
 
-public class OBS_Plugin(ILogger<OBS_Plugin> logger) : IPlugin
+public class ObsPlugin(ILogger<ObsPlugin> logger) : IPlugin
 {
     private OBSWebsocket _obsWebsocket = new();
-    private OBS_Plugin_Settings _settings;
+    private ObsPluginSettings _settings = new();
 
     public Task SettingsUpdated(string newSettings)
     {
         try
         {
-            var settings = JsonSerializer.Deserialize<OBS_Plugin_Settings>(newSettings);
+            var settings = JsonSerializer.Deserialize<ObsPluginSettings>(newSettings) ?? new();
             Initialize(settings);
             return Task.CompletedTask;
         }
@@ -50,7 +51,7 @@ public class OBS_Plugin(ILogger<OBS_Plugin> logger) : IPlugin
         }
     }
 
-    private void Initialize(OBS_Plugin_Settings settings)
+    private void Initialize(ObsPluginSettings settings)
     {
         _settings = settings;
 

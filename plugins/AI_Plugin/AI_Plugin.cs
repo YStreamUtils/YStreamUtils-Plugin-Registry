@@ -6,13 +6,13 @@ using YStreamUtils.SDK.Plugin;
 
 [assembly: PluginManifest(
     "AI_Plugin", 
-    "v1.0.8", 
+    "v1.0.9", 
     "The official YStreamUtils AI Chat Integration",
     "YStreamUtils",
     "YStreamUtils-Plugin-Registry",
     ["network", "AI"],
     ["ysnt-yes"],
-    typeof(AI_Plugin.AI_Plugin_Settings),
+    typeof(AI_Plugin.AiPluginSettings),
     ReadmeUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/AI_Plugin/README.md",
     ChangelogUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/AI_Plugin/CHANGELOG.md")]
 
@@ -21,7 +21,7 @@ namespace AI_Plugin;
 /// <summary>
 /// Configuration settings for the <see cref="AI_Plugin"/>.
 /// </summary>
-public class AI_Plugin_Settings
+public class AiPluginSettings
 {
     /// <summary>
     /// Gets or sets the base URI of the Ollama API server.
@@ -72,7 +72,7 @@ public class AI_Plugin_Settings
 /// Provides AI chat capabilities backed by Ollama, supporting both stateless one-off prompts and persistent multi-turn conversations.
 /// </summary>
 /// <param name="cache">The isolated cache provider scoped to <see cref="AI_Plugin"/> for persisting conversation histories.</param>
-public class AI_Plugin(ICacheProvider<AI_Plugin> cache) : PluginBase<AI_Plugin_Settings>
+public class AiPlugin(ICacheProvider<AiPlugin> cache) : PluginBase<AiPluginSettings>
 {
     private IChatClient? _client;
     private ChatOptions _defaultOptions = new();
@@ -90,9 +90,9 @@ public class AI_Plugin(ICacheProvider<AI_Plugin> cache) : PluginBase<AI_Plugin_S
     /// <summary>
     /// Rebuilds the <see cref="IChatClient"/> and default chat options whenever plugin settings are updated at runtime.
     /// </summary>
-    /// <param name="settings">The updated <see cref="AI_Plugin_Settings"/> instance.</param>
+    /// <param name="settings">The updated <see cref="AiPluginSettings"/> instance.</param>
     /// <returns>A completed <see cref="Task"/> once the client has been reconfigured.</returns>
-    protected override Task OnSettingsUpdatedAsync(AI_Plugin_Settings settings)
+    protected override Task OnSettingsUpdatedAsync(AiPluginSettings settings)
     {
         BuildClient(settings);
         return Task.CompletedTask;
@@ -102,7 +102,7 @@ public class AI_Plugin(ICacheProvider<AI_Plugin> cache) : PluginBase<AI_Plugin_S
     /// Disposes any existing <see cref="IChatClient"/> and instantiates a new <see cref="OllamaApiClient"/> from the provided settings.
     /// </summary>
     /// <param name="settings">The settings containing the endpoint, model ID, and default system prompt.</param>
-    private void BuildClient(AI_Plugin_Settings settings)
+    private void BuildClient(AiPluginSettings settings)
     {
         _client?.Dispose();
 
@@ -117,7 +117,7 @@ public class AI_Plugin(ICacheProvider<AI_Plugin> cache) : PluginBase<AI_Plugin_S
     /// Sends a stateless, one-off prompt to the AI model without reading from or writing to the conversation cache.
     /// </summary>
     /// <param name="prompt">The user message or question to send to the model.</param>
-    /// <param name="systemPrompt">Optional system instructions to override <see cref="AI_Plugin_Settings.SystemPrompt"/> for this request only.</param>
+    /// <param name="systemPrompt">Optional system instructions to override <see cref="AiPluginSettings.SystemPrompt"/> for this request only.</param>
     /// <param name="ct">A <see cref="CancellationToken"/> to cancel the asynchronous request.</param>
     /// <returns>The assistant's plain-text response.</returns>
     /// <exception cref="InvalidOperationException">Thrown if the plugin has not been initialized prior to calling this method.</exception>
@@ -141,12 +141,12 @@ public class AI_Plugin(ICacheProvider<AI_Plugin> cache) : PluginBase<AI_Plugin_S
     /// Sends a user message within a stateful, multi-turn conversation, persisting the message history in the cache under <paramref name="conversationId"/>.
     /// </summary>
     /// <remarks>
-    /// Prior messages are loaded from <see cref="ICacheProvider{T}"/>, trimmed to <see cref="AI_Plugin_Settings.MaxHistoryMessages"/> if necessary,
+    /// Prior messages are loaded from <see cref="ICacheProvider{T}"/>, trimmed to <see cref="AiPluginSettings.MaxHistoryMessages"/> if necessary,
     /// and updated with both the user's message and all assistant/tool messages returned by the model.
     /// </remarks>
     /// <param name="conversationId">A unique identifier representing the conversation thread (e.g., a channel ID or user session ID).</param>
     /// <param name="userMessage">The new message from the user to append to the conversation.</param>
-    /// <param name="systemPrompt">Optional system instructions to override <see cref="AI_Plugin_Settings.SystemPrompt"/> for this turn.</param>
+    /// <param name="systemPrompt">Optional system instructions to override <see cref="AiPluginSettings.SystemPrompt"/> for this turn.</param>
     /// <param name="ct">A <see cref="CancellationToken"/> to cancel the asynchronous request.</param>
     /// <returns>The assistant's plain-text response for the current turn.</returns>
     /// <exception cref="InvalidOperationException">Thrown if the plugin has not been initialized prior to calling this method.</exception>
