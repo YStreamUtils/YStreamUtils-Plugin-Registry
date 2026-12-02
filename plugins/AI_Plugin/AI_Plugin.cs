@@ -12,7 +12,9 @@ using YStreamUtils.SDK.Plugin;
     "YStreamUtils-Plugin-Registry",
     ["network", "AI"],
     ["ysnt-yes"],
-    typeof(AI_Plugin.AI_Plugin_Settings))]
+    typeof(AI_Plugin.AI_Plugin_Settings),
+    ReadmeUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/AI_Plugin/README.md",
+    ChangelogUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/AI_Plugin/CHANGELOG.md")]
 
 namespace AI_Plugin;
 

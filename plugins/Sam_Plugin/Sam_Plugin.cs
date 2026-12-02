@@ -14,7 +14,9 @@ using YStreamUtils.SDK.Plugin;
     "YStreamUtils-Plugin-Registry",
     ["network"],
     ["ysnt-yes"],
-    typeof(Sam_Plugin_Settings))]
+    typeof(Sam_Plugin_Settings),
+    ReadmeUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/Sam_Plugin/README.md",
+    ChangelogUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/Sam_Plugin/CHANGELOG.md")]
 
 namespace Sam_Plugin;
 

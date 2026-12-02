@@ -13,7 +13,9 @@ using OBSWebsocketDotNet;
     "YStreamUtils-Plugin-Registry",
     ["network"],
     ["ysnt-yes"],
-    typeof(OBS_Plugin.OBS_Plugin_Settings))]
+    typeof(OBS_Plugin.OBS_Plugin_Settings),
+    ReadmeUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/OBS_Plugin/README.md",
+    ChangelogUrl = "https://raw.githubusercontent.com/YStreamUtils/YStreamUtils-Plugin-Registry/master/plugins/OBS_Plugin/CHANGELOG.md")]
 
 namespace OBS_Plugin;
 
